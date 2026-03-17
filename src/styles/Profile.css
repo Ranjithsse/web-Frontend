@@ -1,0 +1,185 @@
+.profile-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid #F1F5F9;
+    margin-bottom: 16px;
+}
+
+.profile-header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profile-avatar-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    width: 96px;
+    height: 96px;
+    background-color: #EFF6FF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.online-indicator {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    background-color: #22C55E;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.doctor-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 4px;
+}
+
+.doctor-sub {
+    font-size: 14px;
+    color: #64748B;
+    margin-bottom: 16px;
+}
+
+.badge-row {
+    display: flex;
+    gap: 12px;
+}
+
+.badge-blue {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+}
+
+.badge-green {
+    background-color: #F0FDF4;
+    color: #16A34A;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-box {
+    background-color: white;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #F1F5F9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-box.full-width {
+    grid-column: span 2;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 4px;
+}
+
+.menu-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 12px;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.menu-item-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    border: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.menu-icon-bg {
+    width: 40px;
+    height: 40px;
+    background-color: #F8FAFC;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #64748B;
+}
+
+.menu-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.menu-sub {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.logout-button {
+    height: 54px;
+    border-radius: 12px;
+    border: 1.5px solid #FEE2E2;
+    background-color: white;
+    color: #EF4444;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.logout-button:hover {
+    background-color: #FEF2F2;
+}

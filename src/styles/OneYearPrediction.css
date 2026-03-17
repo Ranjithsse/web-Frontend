@@ -1,0 +1,146 @@
+.one-year-prediction-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.outlook-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 32px;
+}
+
+.outlook-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+}
+
+.prediction-badge {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.outlook-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Circular Progress */
+.circular-progress-container {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin-bottom: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-svg {
+    transform: rotate(-90deg);
+}
+
+.progress-circle-bg {
+    fill: none;
+    stroke: #E2E8F0;
+    stroke-width: 16;
+}
+
+.progress-circle-fill {
+    fill: none;
+    stroke: #10B981;
+    stroke-width: 16;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.8s ease-out;
+}
+
+.progress-labels {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.probability-text {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1E293B;
+    line-height: 1;
+}
+
+.probability-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748B;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* Prognosis Card */
+.prognosis-card {
+    background-color: white;
+    border: 1.5px solid #10B981;
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.prognosis-icon-wrapper {
+    flex-shrink: 0;
+}
+
+.prognosis-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.prognosis-status {
+    font-size: 18px;
+    font-weight: 800;
+    color: #065F46;
+    margin-bottom: 6px;
+}
+
+.prognosis-description {
+    font-size: 14px;
+    color: #64748B;
+    line-height: 1.5;
+}
+
+/* Button */
+.view-prognosis-btn {
+    width: 100%;
+    max-width: 400px;
+    height: 60px;
+    background-color: #1D4ED8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.view-prognosis-btn:hover {
+    background-color: #1E40AF;
+}

@@ -1,0 +1,145 @@
+.layout-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.app-header {
+    background-color: var(--primary);
+    color: white;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    width: 32px;
+    height: 32px;
+    filter: brightness(0) invert(1);
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.app-tagline {
+    font-size: 11px;
+    font-weight: 700;
+    color: #BFDBFE;
+    letter-spacing: 0.5px;
+}
+
+.icon-btn {
+    background: transparent;
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding-bottom: 84px;
+    /* Space for bottom nav */
+}
+
+.app-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.05);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-decoration: none;
+    flex: 1;
+    padding: 8px 0;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Desktop Styles */
+@media (min-width: 1024px) {
+    .layout-root {
+        flex-direction: row;
+    }
+
+    .app-header {
+        display: none;
+        /* Desktop uses sidebar */
+    }
+
+    .app-nav {
+        position: static;
+        flex-direction: column;
+        width: 260px;
+        height: 100vh;
+        justify-content: flex-start;
+        padding: 32px 0;
+        gap: 8px;
+        border-top: none;
+        border-right: 1px solid var(--border);
+    }
+
+    .nav-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 12px 24px;
+        gap: 16px;
+        font-size: 16px;
+        width: 100%;
+        flex: none;
+    }
+
+    .main-content {
+        padding: 40px;
+        padding-bottom: 40px;
+    }
+}

@@ -1,0 +1,137 @@
+.risk-score-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.risk-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 32px;
+}
+
+.risk-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+}
+
+.risk-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Circular Risk Indicator */
+.risk-indicator-circle {
+    width: 160px;
+    height: 160px;
+    background-color: #DCFCE7;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.risk-status {
+    font-size: 26px;
+    font-weight: 800;
+    color: #166534;
+    margin-bottom: 8px;
+}
+
+.risk-score-label {
+    font-size: 16px;
+    color: #64748B;
+    margin-bottom: 48px;
+}
+
+/* Risk Details Card */
+.risk-details-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 32px;
+}
+
+.risk-detail-item {
+    margin-bottom: 24px;
+}
+
+.risk-detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.risk-detail-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.risk-detail-name {
+    font-size: 15px;
+    color: #475569;
+}
+
+.risk-detail-value {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.risk-detail-value.moderate {
+    color: #D97706;
+}
+
+.risk-detail-value.low {
+    color: #22C55E;
+}
+
+/* Linear Progress */
+.risk-progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #F1F5F9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.risk-progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease-out;
+}
+
+.fill-amber {
+    background-color: #EAB308;
+}
+
+.fill-green {
+    background-color: #22C55E;
+}
+
+/* Action Button */
+.analyze-factors-btn {
+    width: 100%;
+    max-width: 400px;
+    height: 56px;
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.analyze-factors-btn:hover {
+    background-color: #1D4ED8;
+}

@@ -1,0 +1,161 @@
+.download-report-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.download-header {
+    height: 64px;
+    background-color: #2563EB;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.download-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.download-icon-container {
+    margin-top: 24px;
+}
+
+.circle-bg {
+    width: 96px;
+    height: 96px;
+    background-color: #E0E7FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-title {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.patient-subtitle {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #64748B;
+}
+
+.pdf-card {
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #F1F5F9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pdf-icon-box {
+    width: 60px;
+    height: 60px;
+    background-color: #FEE2E2;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-info {
+    margin-left: 16px;
+}
+
+.pdf-filename {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.pdf-meta {
+    font-size: 14px;
+    color: #94A3B8;
+    margin: 4px 0 0 0;
+}
+
+.includes-card {
+    width: 100%;
+    background-color: #F8FAFC;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+    border: 1px solid #E2E8F0;
+}
+
+.includes-label {
+    font-size: 15px;
+    color: #64748B;
+    margin: 0 0 16px 0;
+}
+
+.includes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.includes-list li {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.includes-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 4px;
+    height: 4px;
+    background-color: #94A3B8;
+    border-radius: 50%;
+}
+
+.download-actions {
+    width: 100%;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.primary-download-btn {
+    height: 56px;
+    background-color: #2563EB;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+.cancel-btn {
+    height: 56px;
+    background-color: transparent;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}

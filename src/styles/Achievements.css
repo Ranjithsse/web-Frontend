@@ -1,0 +1,243 @@
+.achievements-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #F8FAFC;
+    min-height: calc(100vh - 128px);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.achievements-header {
+    display: flex;
+    align-items: center;
+    background-color: #2563EB;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.achievements-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Main Achievement Card */
+.main-achievement-card {
+    background-color: #2563EB;
+    border-radius: 20px;
+    padding: 32px 24px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInScale 0.5s ease-out;
+}
+
+.achievement-icon-main {
+    margin-bottom: 16px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.main-achievement-card h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 4px 0;
+}
+
+.level-info {
+    font-size: 16px;
+    color: #E0E7FF;
+    margin-bottom: 24px;
+}
+
+.xp-progress-container {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.xp-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: white;
+    border-radius: 5px;
+    transition: width 1s ease-out;
+}
+
+/* Badge List Section */
+.section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-title-row h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0;
+}
+
+.badge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.badge-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #F1F5F9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: slideInUp 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+.badge-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.badge-icon-container {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 32px;
+    background-color: #FEF9C3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    color: #CA8A04;
+}
+
+.badge-content {
+    flex: 1;
+}
+
+.badge-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.badge-desc {
+    font-size: 14px;
+    color: #64748B;
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1.4;
+}
+
+.badge-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94A3B8;
+    text-transform: uppercase;
+}
+
+.back-to-profile-btn {
+    width: 100%;
+    background-color: white;
+    color: #475569;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1.5px solid #E2E8F0;
+    cursor: pointer;
+    margin-top: 32px;
+    margin-bottom: 40px;
+    transition: all 0.2s ease;
+}
+
+.back-to-profile-btn:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.badge-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.badge-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.badge-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.badge-item:nth-child(4) {
+    animation-delay: 0.4s;
+}

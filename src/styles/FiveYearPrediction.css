@@ -1,0 +1,160 @@
+.five-year-prediction-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.outlook-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 32px;
+}
+
+.outlook-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+}
+
+.prediction-badge {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.outlook-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Circular Progress */
+.circular-progress-container {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin-bottom: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-svg {
+    transform: rotate(-90deg);
+}
+
+.progress-circle-bg {
+    fill: none;
+    stroke: #E2E8F0;
+    stroke-width: 16;
+}
+
+.progress-circle-fill {
+    fill: none;
+    stroke: #EAB308;
+    /* Amber/Yellow for 92% */
+    stroke-width: 16;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.8s ease-out;
+}
+
+.progress-labels {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.probability-text {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1E293B;
+    line-height: 1;
+}
+
+.probability-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748B;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* Outlook Card */
+.outlook-details-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 32px;
+}
+
+.outlook-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 8px 0;
+}
+
+.outlook-card-description {
+    font-size: 15px;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Footer Buttons */
+.prediction-footer-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.footer-btn-back {
+    flex: 1;
+    height: 56px;
+    background-color: transparent;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.footer-btn-back:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+.footer-btn-next {
+    flex: 2;
+    height: 56px;
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.footer-btn-next:hover {
+    background-color: #1D4ED8;
+}

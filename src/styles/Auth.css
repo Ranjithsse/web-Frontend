@@ -1,0 +1,128 @@
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--background);
+    padding: var(--space-lg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 488px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    margin-bottom: 32px;
+}
+
+.auth-logo {
+    width: 80px;
+    height: 80px;
+}
+
+.auth-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 16px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.auth-input {
+    height: 56px;
+    background: var(--background);
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    padding: 0 16px;
+    font-size: 15px;
+    color: #1E293B;
+    transition: border-color 0.2s;
+}
+
+.auth-input::placeholder {
+    color: #CBD5E1;
+}
+
+.auth-input:focus {
+    border-color: var(--primary);
+}
+
+.auth-helper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -4px;
+}
+
+.auth-button {
+    height: 56px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.auth-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.auth-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: auto;
+    padding: 24px 0;
+    font-size: 14px;
+}
+
+.error-message {
+    color: var(--error);
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .auth-card {
+        padding: 40px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    }
+}

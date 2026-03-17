@@ -1,0 +1,69 @@
+.export-share-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.export-header {
+    height: 64px;
+    background-color: #2563EB;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.export-main {
+    flex: 1;
+    padding: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.export-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #F1F5F9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.export-card:hover {
+    background-color: #F1F5F9;
+}
+
+.red-bg {
+    background-color: #FEE2E2;
+}
+
+.export-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.export-info {
+    margin-left: 16px;
+}
+
+.export-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.export-subtitle {
+    font-size: 14px;
+    color: #94A3B8;
+    margin: 4px 0 0 0;
+}

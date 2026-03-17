@@ -1,0 +1,90 @@
+.prediction-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: white;
+}
+
+.prediction-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.circle-background {
+    width: 280px;
+    height: 280px;
+    background-color: #EFF6FF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.brain-card {
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 35px -5px rgba(37, 99, 235, 0.3);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+    }
+}
+
+.analysis-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 12px;
+}
+
+.analysis-status {
+    font-size: 15px;
+    color: #64748B;
+    margin-bottom: 48px;
+    text-align: center;
+    max-width: 250px;
+}
+
+.progress-container {
+    width: 100%;
+    max-width: 300px;
+}
+
+.progress-track {
+    height: 8px;
+    background-color: #E2E8F0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #2563EB;
+    transition: width 0.4s ease-out;
+    border-radius: 4px;
+}

@@ -1,0 +1,159 @@
+.confidence-details-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.confidence-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 40px;
+}
+
+.confidence-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+}
+
+.confidence-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.confidence-subtitle {
+    font-size: 16px;
+    color: #94A3B8;
+    margin: 8px 0 32px 0;
+    text-align: center;
+}
+
+/* Feature Importance Card */
+.feature-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card-header {
+    padding: 24px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.feature-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0;
+}
+
+.chart-container {
+    padding: 32px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    /* Added to contain absolute children */
+}
+
+/* Diverging Bar Chart */
+.chart-row {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    gap: 12px;
+}
+
+.chart-label {
+    width: 80px;
+    font-size: 12px;
+    color: #666;
+    text-align: right;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.chart-bar-area {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Grid lines */
+.chart-grid-axis {
+    position: absolute;
+    left: 45%;
+    /* Match Android layout guideBase */
+    top: -10px;
+    bottom: -10px;
+    width: 2px;
+    background-color: #666;
+    z-index: 2;
+}
+
+.chart-grid-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    border-left: 1px dashed #E2E8F0;
+    z-index: 1;
+}
+
+.chart-bar {
+    height: 36px;
+    background-color: #1976D2;
+    z-index: 3;
+    transition: width 0.8s ease-out;
+}
+
+.bar-positive {
+    position: absolute;
+    left: 45%;
+}
+
+.bar-negative {
+    position: absolute;
+    right: 55%;
+    /* 100% - 45% */
+}
+
+/* Footer text */
+.chart-footer-text {
+    padding: 0 32px 32px 32px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Bottom Button */
+.model-confidence-btn {
+    width: 100%;
+    max-width: 400px;
+    height: 56px;
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: background-color 0.2s;
+}
+
+.model-confidence-btn:hover {
+    background-color: #1D4ED8;
+}

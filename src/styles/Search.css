@@ -1,0 +1,136 @@
+.search-page-root {
+    min-height: 100vh;
+    background-color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-header {
+    height: 64px;
+    background-color: #2563EB;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: white;
+    gap: 24px;
+}
+
+.search-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.search-input-area {
+    background-color: white;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar-inner {
+    height: 50px;
+    background-color: #F1F5F9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+}
+
+.search-icon-blue {
+    color: #94A3B8;
+}
+
+.search-input-field {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #1E293B;
+    font-weight: 500;
+}
+
+.search-input-field::placeholder {
+    color: #94A3B8;
+}
+
+.search-results-main {
+    flex: 1;
+    padding: 8px;
+}
+
+.no-results {
+    text-align: center;
+    margin-top: 100px;
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+/* Patient Item Styling (Reused from Home.css but adapted for search) */
+.patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.patient-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #F1F5F9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.patient-item:active {
+    background-color: #F8FAFC;
+    transform: scale(0.98);
+}
+
+.patient-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.patient-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.patient-meta {
+    font-size: 13px;
+    color: #64748B;
+}
+
+.risk-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.risk-badge.high {
+    background-color: #FEF2F2;
+    color: #EF4444;
+}
+
+.risk-badge.medium {
+    background-color: #FFFBEB;
+    color: #F59E0B;
+}
+
+.risk-badge.low {
+    background-color: #F0FDF4;
+    color: #10B981;
+}
+
+.chevron {
+    color: #CBD5E1;
+}

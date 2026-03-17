@@ -1,0 +1,144 @@
+.cases-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.cases-header {
+    height: 64px;
+    background-color: #2563EB;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    margin: -20px -20px 24px -20px;
+}
+
+.header-title {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cases-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-row {
+    margin-bottom: 24px;
+}
+
+.search-bar-inner {
+    height: 48px;
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.search-icon-gray {
+    color: #94A3B8;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #1E293B;
+    background: transparent;
+}
+
+.search-input::placeholder {
+    color: #94A3B8;
+}
+
+.case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.case-item-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #E2E8F0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.case-item-card:hover {
+    border-color: #2563EB;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.case-item-card:active {
+    transform: scale(0.98);
+}
+
+.case-info {
+    flex: 1;
+}
+
+.patient-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.patient-detail {
+    font-size: 13px;
+    color: #94A3B8;
+    margin: 4px 0 0 0;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-badge.completed {
+    background-color: #E1F9EB;
+    color: #10B981;
+}
+
+.status-badge.in-progress {
+    background-color: #FFFBEB;
+    color: #F59E0B;
+}
+
+.status-badge.successful-recovery,
+.status-badge.stable-condition {
+    background-color: #E1F9EB;
+    color: #10B981;
+}
+
+.status-badge.condition-declined,
+.status-badge.complications-arising {
+    background-color: #FEF2F2;
+    color: #DC2626;
+}
+
+.chevron-gray {
+    color: #CBD5E1;
+}
+
+.no-results {
+    text-align: center;
+    margin-top: 32px;
+    color: #94A3B8;
+    font-size: 16px;
+}

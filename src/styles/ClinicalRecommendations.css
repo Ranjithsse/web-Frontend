@@ -1,0 +1,107 @@
+.recommendations-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.recommendations-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 40px;
+}
+
+.recommendations-main {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Section Header */
+.section-header-warning {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    gap: 12px;
+}
+
+.section-header-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #DC2626;
+    margin: 0;
+}
+
+/* Recommendation Cards */
+.reco-card {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.reco-card.warning {
+    background-color: #FEF2F2;
+    border: 1px solid #FEE2E2;
+}
+
+.reco-card.standard {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+}
+
+.reco-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.reco-card.warning .reco-card-title {
+    color: #991B1B;
+}
+
+.reco-card.standard .reco-card-title {
+    color: #1E293B;
+}
+
+.reco-card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.reco-card.warning .reco-card-desc {
+    color: #B91C1C;
+}
+
+.reco-card.standard .reco-card-desc {
+    color: #64748B;
+}
+
+/* Bottom Button */
+.add-notes-btn {
+    width: 100%;
+    max-width: 400px;
+    height: 56px;
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: background-color 0.2s;
+}
+
+.add-notes-btn:hover {
+    background-color: #1D4ED8;
+}

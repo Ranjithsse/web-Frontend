@@ -1,0 +1,1387 @@
+.new-case-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F8FAFC;
+}
+
+.step-header {
+    height: 64px;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 16px;
+}
+
+.back-btn {
+    background: transparent;
+    color: white;
+}
+
+.step-main {
+    flex: 1;
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.info-card {
+    background-color: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.step-label {
+    color: #1E40AF;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.step-instruction {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.input-card {
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-card.no-padding {
+    padding: 0;
+    overflow: hidden;
+}
+
+.field-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.step-input {
+    height: 54px;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    padding: 0 16px;
+    font-size: 18px;
+    width: 100%;
+}
+
+.step-input-underlined {
+    border: none;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 18px;
+    padding: 8px 0;
+    width: 100%;
+}
+
+.date-picker-trigger {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-main);
+}
+
+.gender-container {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.gender-card {
+    flex: 1;
+    height: 54px;
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #1E293B;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.gender-card.selected {
+    border-color: var(--primary);
+    background-color: #EFF6FF;
+    color: var(--primary);
+}
+
+.blood-group-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.blood-card {
+    height: 48px;
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1E293B;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.blood-card.selected {
+    border-color: var(--primary);
+    background-color: #EFF6FF;
+    color: var(--primary);
+}
+
+.dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-trigger {
+    height: 54px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: #1E293B;
+    cursor: pointer;
+    margin-top: 8px;
+    padding: 0 4px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    z-index: 50;
+    overflow: hidden;
+    margin-top: 4px;
+    border: 1px solid #E2E8F0;
+}
+
+.dropdown-option {
+    padding: 12px 16px;
+    font-size: 16px;
+    color: #1E293B;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dropdown-option:hover {
+    background-color: #F8FAFC;
+}
+
+.dropdown-option.selected {
+    background-color: #64748B;
+    color: white;
+}
+
+.divider {
+    height: 1px;
+    background-color: #F1F5F9;
+    width: 100%;
+}
+
+.conditions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.condition-card {
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.condition-card.selected {
+    border-color: var(--primary);
+    background-color: #EFF6FF;
+}
+
+.condition-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--input-border);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.checkbox.checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkbox-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.step-footer {
+    padding: 16px;
+    background-color: white;
+    display: flex;
+    gap: 16px;
+    position: sticky;
+    bottom: 0;
+    box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+.footer-btn {
+    height: 56px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.footer-btn.primary {
+    flex: 1.5;
+    background-color: var(--primary);
+    color: white;
+}
+
+.footer-btn.secondary {
+    flex: 1;
+    background-color: transparent;
+    border: 1px solid #E2E8F0;
+    color: var(--text-muted);
+}
+
+/* Systems Grid (Step 5) */
+.systems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.system-card {
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.system-card.selected {
+    border-color: var(--primary);
+    background-color: #EFF6FF;
+}
+
+.system-icon {
+    font-size: 32px;
+}
+
+.system-name {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.selection-summary {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    background-color: #F8FAFC;
+    border-radius: 12px;
+}
+
+.selected-value {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Vitals Grid (Step 6) */
+.bp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.bp-choice {
+    height: 48px;
+    border: 1px solid #F1F5F9;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bp-choice.selected {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Review Card (Step 7 & 20) */
+.review-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #F1F5F9;
+}
+
+.review-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #F8FAFC;
+}
+
+.review-row:last-child {
+    border-bottom: none;
+}
+
+.review-row span {
+    color: var(--text-muted);
+}
+
+.review-badge-success {
+    margin-top: 20px;
+    background-color: #F0FDF4;
+    color: #166534;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+/* Upload (Step 8) */
+.upload-container {
+    height: 280px;
+    border: 2px dashed #CBD5E1;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background-color: white;
+}
+
+.upload-icon-circle {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.upload-content {
+    text-align: center;
+}
+
+/* Imaging Viewer (Step 9) */
+.imaging-viewer-step {
+    background-color: #0F172A;
+    margin: -16px;
+    height: calc(100vh - 128px);
+    display: flex;
+    flex-direction: column;
+}
+
+.viewer-header {
+    padding: 16px;
+    color: white;
+    font-weight: 700;
+}
+
+.viewer-area {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+.viewer-placeholder {
+    flex: 1;
+    background-color: #1E293B;
+    margin: 16px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.dicom-label {
+    color: #475569;
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 4px;
+}
+
+.viewer-slider {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.slider-track {
+    width: 4px;
+    background-color: #334155;
+    border-radius: 2px;
+    position: relative;
+}
+
+.slider-thumb {
+    width: 16px;
+    height: 16px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+
+.viewer-tabs {
+    background-color: #1E293B;
+    display: flex;
+    padding: 4px;
+    margin: 16px;
+    border-radius: 12px;
+}
+
+.tab-btn {
+    flex: 1;
+    height: 40px;
+    border-radius: 8px;
+    color: #94A3B8;
+    font-weight: 700;
+}
+
+.tab-btn.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Extraction (Step 10) */
+.action-container-full {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.extract-btn {
+    height: 64px;
+    border-radius: 12px;
+    background-color: var(--primary);
+    color: white;
+    font-weight: 700;
+}
+
+.extract-btn.done {
+    background-color: #F0FDF4;
+    color: #16A34A;
+    border: 1px solid #16A34A;
+}
+
+/* Heatmap (Step 11-12) */
+.heatmap-container-dark {
+    background-color: #0F172A;
+    border-radius: 20px;
+    padding: 20px;
+    aspect-ratio: 1;
+}
+
+.heatmap-display {
+    height: 100%;
+    background: radial-gradient(circle, #EF4444 0%, #F59E0B 30%, #10B981 60%, #3B82F6 100%);
+    border-radius: 12px;
+    position: relative;
+}
+
+.heatmap-legend {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 11px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+}
+
+.legend-color.high {
+    background-color: #EF4444;
+}
+
+.legend-color.mod {
+    background-color: #F59E0B;
+}
+
+.legend-color.low {
+    background-color: #10B981;
+}
+
+.legend-color.norm {
+    background-color: #3B82F6;
+}
+
+.prediction-notice {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.input-card.no-border-bg {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.bp-grid-new {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.condition-card.centered {
+    justify-content: center;
+    height: 56px;
+    padding: 0;
+}
+
+.review-card-container {
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 16px;
+    margin-top: 24px;
+    overflow: hidden;
+}
+
+.review-card-header {
+    padding: 20px;
+}
+
+.review-card-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.review-card-body {
+    padding: 0 20px 20px 20px;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.review-label {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+.review-value {
+    color: #1E293B;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.review-divider {
+    height: 1px;
+    background-color: #F1F5F9;
+}
+
+.acceptable-range-card {
+    background-color: #F0FDF4;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.acceptable-range-card p {
+    color: #166534;
+    font-size: 14px;
+    margin: 0;
+}
+
+.check-circle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-subinstruction {
+    color: #64748B;
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+.upload-area-dashed {
+    width: 100%;
+    height: 280px;
+    border: 2px dashed #BFDBFE;
+    border-radius: 16px;
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.upload-area-dashed:hover {
+    border-color: #2563EB;
+    background-color: #EFF6FF;
+}
+
+.upload-area-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.upload-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background-color: white;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 8px;
+}
+
+.upload-title {
+    color: #1E40AF;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.upload-subtitle {
+    color: #60A5FA;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Step 9 & 10 Refined Styles */
+.no-padding {
+    padding: 0 !important;
+}
+
+.viewer-control-bar {
+    width: 100%;
+    height: 56px;
+    background-color: #111827;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.viewer-title {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.viewer-area-black {
+    width: 100%;
+    height: 320px;
+    background-color: #000000;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.viewer-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.focus-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.focus-circle {
+    width: 280px;
+    height: 280px;
+    border: 1.5px solid #3B82F6;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.crosshair-h {
+    width: 100%;
+    height: 1.5px;
+    background-color: #3B82F6;
+    position: absolute;
+}
+
+.crosshair-v {
+    width: 1.5px;
+    height: 100%;
+    background-color: #3B82F6;
+    position: absolute;
+}
+
+.dicom-render-text {
+    color: #3B82F6;
+    font-size: 14px;
+    opacity: 0.8;
+    z-index: 10;
+}
+
+.pill-slider-container {
+    position: absolute;
+    right: 16px;
+    width: 36px;
+    height: 220px;
+    background-color: #1F2937;
+    border-radius: 18px;
+    border: 1px solid #374151;
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+}
+
+.pill-slider-track {
+    width: 4px;
+    height: 100%;
+    background-color: #374151;
+    position: relative;
+}
+
+.pill-slider-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: #3B82F6;
+    border-radius: 50%;
+    border: 1px solid #60A5FA;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+
+.viewer-tabs-dark {
+    width: 100%;
+    height: 80px;
+    background-color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12px;
+}
+
+.tab-btn-dark {
+    flex: 1;
+    margin: 0 8px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn-dark.active {
+    background-color: #2563EB;
+    color: white;
+}
+
+.bottom-action-white {
+    width: 100%;
+    background-color: #FFFFFF;
+    flex: 1;
+}
+
+/* Step 11 - Tissue Analysis Styles */
+.analysis-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.analysis-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0;
+}
+
+.analysis-subtitle {
+    font-size: 15px;
+    color: #64748B;
+    margin-top: 4px;
+}
+
+.summary-cards-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-card-mini {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.card-icon-blue {
+    color: #2563EB;
+    margin-bottom: 12px;
+}
+
+.card-label-small {
+    font-size: 13px;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.card-value-large {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 12px;
+}
+
+.status-badge {
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-badge.green {
+    background-color: #DCFCE7;
+    color: #10B981;
+}
+
+.status-badge.blue {
+    background-color: #DBEAFE;
+    color: #2563EB;
+}
+
+.status-badge.purple {
+    background-color: #F3E8FF;
+    color: #9333EA;
+}
+
+.composition-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.composition-card-title {
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+    border-bottom: 1px solid #F1F5F9;
+    margin: 0;
+}
+
+.progress-group {
+    padding: 16px 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.progress-label {
+    color: #475569;
+}
+
+.progress-value {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.progress-bar-container {
+    height: 8px;
+    background-color: #F1F5F9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.progress-bar-fill.green {
+    background-color: #10B981;
+}
+
+.progress-bar-fill.blue {
+    background-color: #2563EB;
+}
+
+.progress-bar-fill.orange {
+    background-color: #F59E0B;
+}
+
+.progress-bar-fill.dark {
+    background-color: #1E293B;
+}
+
+.progress-bar-fill.yellow {
+    background-color: #EAB308;
+}
+
+.progress-bar-fill.purple {
+    background-color: #9333EA;
+}
+
+.text-blue {
+    color: #2563EB;
+}
+
+.text-purple {
+    color: #9333EA;
+}
+
+.text-muted-small {
+    color: #94A3B8;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* Step 13 - Heatmap Content */
+.step-content.dark-bg {
+    background-color: #0F172A;
+    min-height: calc(100vh - 128px);
+    margin: -16px;
+    padding: 20px;
+}
+
+.heatmap-card-wrapper {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #1E293B;
+    border-radius: 20px;
+    border: 1px solid #334155;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.heatmap-gradient-main {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #EF4444 0%, #F59E0B 40%, #10B981 70%, #3B82F6 100%);
+    opacity: 0.8;
+}
+
+.legend-overlay-card {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #000000;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+}
+
+.legend-row-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legend-box-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+}
+
+.legend-text-white {
+    color: white;
+    font-size: 12px;
+}
+
+/* Step 14 - Summary Content */
+.success-banner-card {
+    background-color: #F0FDF4;
+    border: 1px solid #DCFCE7;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.success-icon-container {
+    color: #16A34A;
+}
+
+.success-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.success-title {
+    color: #166534;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.success-description {
+    color: #15803D;
+    font-size: 14px;
+    margin: 4px 0 0 0;
+}
+
+.parameters-grid-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    margin-top: 24px;
+    overflow: hidden;
+}
+
+.parameters-grid-title {
+    padding: 20px;
+    color: #1E293B;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #F1F5F9;
+    margin: 0;
+}
+
+.parameters-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px;
+}
+
+.parameter-item-card {
+    background-color: #F8FAFC;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.parameter-label {
+    color: #94A3B8;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.parameter-value {
+    color: #1E293B;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Step 15 - Treatment Planning */
+.progress-card-blue {
+    background-color: #F0F7FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-step-text {
+    color: #1E40AF;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.progress-subtext {
+    color: #3B82F6;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.treatment-form-card {
+    background-color: white;
+    border: 1px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field-group {
+    margin-bottom: 24px;
+}
+
+.form-field-group:last-child {
+    margin-bottom: 0;
+}
+
+.note-card-amber {
+    background-color: #FFFBEB;
+    border: 1px solid #FEF3C7;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 32px;
+}
+
+.note-text-amber {
+    color: #92400E;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Step 17 - Intervention Type */
+.intervention-option-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.intervention-option-card.selected {
+    background-color: #F0F7FF;
+    border-color: #2563EB;
+    border-width: 2px;
+}
+
+.intervention-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.intervention-option-card.selected .intervention-title {
+    color: #1E3A8A;
+}
+
+.intervention-option-card:not(.selected) .intervention-title {
+    color: #1E293B;
+}
+
+.intervention-description {
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.intervention-option-card.selected .intervention-description {
+    color: #3B82F6;
+}
+
+.intervention-option-card:not(.selected) .intervention-description {
+    color: #94A3B8;
+}
+
+/* Step 20 - Case Review */
+.ready-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0F172A;
+    text-align: center;
+    margin-top: 32px;
+}
+
+.ready-subtitle {
+    font-size: 15px;
+    color: #64748B;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 32px;
+}
+
+.summary-details-card {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.summary-header {
+    padding: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0F172A;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.summary-row {
+    padding: 16px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #64748B;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.summary-value {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    color: #1E293B;
+}
+
+.summary-value.file {
+    color: #2563EB;
+}
+
+.prediction-btn {
+    width: 100%;
+    height: 64px;
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background-color 0.2s;
+}
+
+.prediction-btn:hover {
+    background-color: #1D4ED8;
+}
+
+.back-to-edit-btn {
+    width: 100%;
+    height: 56px;
+    background-color: transparent;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.back-to-edit-btn:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
