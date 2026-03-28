@@ -3,16 +3,26 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import '../styles/ModelConfidenceDetails.css';
 
+import caseService from '../services/CaseService';
+
 const ModelConfidenceDetails = () => {
     const navigate = useNavigate();
+    const caseData = caseService.getCaseData();
+    const featureImportance = caseData.explainability?.featureImportance || {
+        'age': 0.25,
+        'blood_pressure': 0.35,
+        'glucose_level': 0.40,
+        'smoking': -0.15,
+        'activity': 0.20,
+        'tissue_density': 0.18,
+        'calcification': -0.12
+    };
 
-    const features = [
-        { name: 'Blood Pressure', value: 35, type: 'positive' },
-        { name: 'Cholesterol', value: 18, type: 'positive' },
-        { name: 'Smoking', value: 18, type: 'negative' },
-        { name: 'Diabetes', value: 15, type: 'negative' },
-        { name: 'Activity', value: 20, type: 'positive' }
-    ];
+    const features = Object.entries(featureImportance).map(([name, value]) => ({
+        name: name.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+        value: Math.abs(parseFloat(value) * 100),
+        type: parseFloat(value) >= 0 ? 'positive' : 'negative'
+    })).sort((a, b) => b.value - a.value);
 
     return (
         <div className="confidence-details-root">

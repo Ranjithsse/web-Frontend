@@ -2,10 +2,19 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import '../styles/FiveYearPrediction.css';
+import caseService from '../services/CaseService';
 
 const FiveYearPrediction = () => {
     const navigate = useNavigate();
-    const probability = 91.8;
+    const caseData = caseService.getCaseData();
+
+    const getProb = (val) => {
+        if (!val) return 91.8;
+        const num = parseFloat(val.toString().replace('%', ''));
+        return isNaN(num) ? 91.8 : num;
+    };
+
+    const probability = getProb(caseData.fiveYearPrediction);
     const strokeDasharray = (probability / 100) * (2 * Math.PI * 90); // radius is 90
 
     return (
@@ -48,7 +57,7 @@ const FiveYearPrediction = () => {
                     <div className="outlook-details-card">
                         <h2 className="outlook-card-title">Long-Term Outlook</h2>
                         <p className="outlook-card-description">
-                            Long-term stability is good. Regular maintenance is crucial due to patient risk factors.
+                            {caseData.fiveYearInsight || "Long-term stability remains good. Regular maintenance is crucial based on patient profile."}
                         </p>
                     </div>
 

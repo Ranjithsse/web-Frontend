@@ -2,16 +2,29 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, AlertTriangle, LogOut } from 'lucide-react';
 import Layout from '../components/Layout';
+import AuthService from '../services/AuthService';
 import '../styles/DeleteAccount.css';
 
 const DeleteAccount = () => {
     const navigate = useNavigate();
     const [confirmText, setConfirmText] = useState('');
+    const [loading, setLoading] = useState(false);
 
-    const handlePermanentDelete = () => {
+    const handlePermanentDelete = async () => {
         if (confirmText.toUpperCase() === 'DELETE') {
-            alert('Account permanently deleted. This would be handled by the backend.');
-            navigate('/login');
+            const confirmed = window.confirm('Are you absolutely sure? This will delete all your data permanently.');
+            if (!confirmed) return;
+
+            setLoading(true);
+            try {
+                await AuthService.deleteAccount();
+                alert('Your account has been permanently deleted.');
+                navigate('/login');
+            } catch (error) {
+                console.error('Error deleting account:', error);
+                alert('Failed to delete account. Please try again later.');
+                setLoading(false);
+            }
         }
     };
 
@@ -60,11 +73,11 @@ const DeleteAccount = () => {
                     <div className="action-buttons">
                         <button
                             className="btn-permanently-delete"
-                            disabled={isDeleteDisabled}
+                            disabled={isDeleteDisabled || loading}
                             onClick={handlePermanentDelete}
                         >
                             <LogOut size={18} />
-                            Permanently Delete Account
+                            {loading ? 'Deleting Account...' : 'Permanently Delete Account'}
                         </button>
                         <button
                             className="btn-cancel"

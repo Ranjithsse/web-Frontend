@@ -2,30 +2,40 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, AlertTriangle, Check } from 'lucide-react';
 import '../styles/RiskFactors.css';
+import caseService from '../services/CaseService';
 
 const RiskFactors = () => {
     const navigate = useNavigate();
+    const caseData = caseService.getCaseData();
+    const riskFactors = caseData.explainability?.riskFactors || [];
 
-    const factors = [
+    const defaultFactors = [
         {
             id: 'smoking',
-            name: 'Smoking History',
-            description: 'Patient is a light smoker. Increases cardiovascular risk.',
-            status: 'warning'
+            name: 'Smoking Status',
+            description: `Patient is a ${caseData.smokingStatus || 'non-smoker'}.`,
+            status: caseData.smokingStatus?.includes('smoker') && !caseData.smokingStatus?.includes('Non') ? 'warning' : 'success'
         },
         {
             id: 'bmi',
-            name: 'BMI (24.5)',
-            description: 'Healthy weight range reduces metabolic risk.',
-            status: 'success'
+            name: `BMI (${caseData.bmi || '24.5'})`,
+            description: parseFloat(caseData.bmi) > 25 ? 'Slightly elevated BMI' : 'Healthy weight range reduces metabolic risk.',
+            status: parseFloat(caseData.bmi) > 25 ? 'warning' : 'success'
         },
         {
             id: 'bp',
             name: 'Blood Pressure',
-            description: 'Stage 1 hypertension is managed with medication.',
-            status: 'success'
+            description: `${caseData.bpCategory || 'Normal'} blood pressure.`,
+            status: caseData.bpCategory === 'Normal' ? 'success' : 'warning'
         }
     ];
+
+    const factors = riskFactors.length > 0 ? riskFactors.map((f, i) => ({
+        id: `rf-${i}`,
+        name: f.title,
+        description: f.description,
+        status: f.type === 'warning' ? 'warning' : 'success'
+    })) : defaultFactors;
 
     return (
         <div className="risk-factors-root">

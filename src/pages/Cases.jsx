@@ -1,26 +1,66 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, ChevronRight } from 'lucide-react';
+import { Search, ChevronRight, Trash2 } from 'lucide-react';
 import Layout from '../components/Layout';
 import '../styles/Cases.css';
+import CaseService from '../services/CaseService';
 
 const Cases = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
+    const [cases, setCases] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [contextMenu, setContextMenu] = useState({ visible: false, x: 0, y: 0, caseId: null });
 
-    const allCases = [
-        { id: '1024', name: 'Robert Wilson', date: 'Jan 24', status: 'Completed', risk: 'Low' },
-        { id: '1025', name: 'John Doe', date: 'Mar 02', status: 'In Progress', risk: 'High' },
-        { id: '1026', name: 'Jane Smith', date: 'Mar 01', status: 'Completed', risk: 'Low' },
-        { id: '1022', name: 'Michael Brown', date: 'Feb 25', status: localStorage.getItem('patient_outcome_1022') || 'Completed', risk: 'High' },
-        { id: '1028', name: 'Emily Davis', date: 'Feb 22', status: 'In Progress', risk: 'Low' },
-        { id: '1029', name: 'Sarah Miller', date: 'Feb 20', status: 'Completed', risk: 'Medium' },
-        { id: '1030', name: 'David Wilson', date: 'Feb 18', status: 'Completed', risk: 'Low' }
-    ];
+    const loadCases = async () => {
+        try {
+            setLoading(true);
+            const data = await CaseService.fetchCases();
+            setCases(data);
+            setLoading(false);
+        } catch (err) {
+            console.error('Failed to load cases:', err);
+            setError('Failed to load cases');
+            setLoading(false);
+        }
+    };
 
-    const filteredCases = allCases.filter(c =>
-        c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        c.id.includes(searchQuery)
+    useEffect(() => {
+        loadCases();
+
+        const handleClick = () => setContextMenu({ visible: false, x: 0, y: 0, caseId: null });
+        window.addEventListener('click', handleClick);
+        return () => window.removeEventListener('click', handleClick);
+    }, []);
+
+    const handleContextMenu = (e, caseId) => {
+        e.preventDefault();
+        setContextMenu({
+            visible: true,
+            x: e.clientX,
+            y: e.clientY,
+            caseId
+        });
+    };
+
+    const handleDelete = async (e) => {
+        e.stopPropagation();
+        if (!contextMenu.caseId) return;
+        
+        if (window.confirm('Are you sure you want to delete this case?')) {
+            try {
+                await CaseService.deleteCase(contextMenu.caseId);
+                loadCases();
+            } catch (err) {
+                alert('Failed to delete case');
+            }
+        }
+    };
+
+    const filteredCases = cases.filter(c =>
+        (c.patientName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (c.patientId || '').toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     return (
@@ -47,24 +87,41 @@ const Cases = () => {
                     <div className="case-list">
                         {filteredCases.length > 0 ? (
                             filteredCases.map(caseItem => (
-                                <div key={caseItem.id} className="case-item-card" onClick={() => navigate('/patient-outcome')}>
+                                <div 
+                                    key={caseItem.id} 
+                                    className="case-item-card" 
+                                    onClick={() => navigate(`/report/${caseItem.id}`)}
+                                    onContextMenu={(e) => handleContextMenu(e, caseItem.id)}
+                                >
                                     <div className="case-info">
-                                        <h3 className="patient-name">{caseItem.name}</h3>
-                                        <p className="patient-detail">P-{caseItem.id} • {caseItem.date}</p>
+                                        <h3 className="patient-name">{caseItem.patientName || 'Anonymous'}</h3>
+                                        <p className="patient-detail">{caseItem.patientId || `P-${caseItem.id}`} • {caseItem.date}</p>
                                     </div>
-                                    <div className={`status-badge ${caseItem.status.toLowerCase().replace(' ', '-')}`}>
-                                        {caseItem.status}
+                                    <div className={`status-badge ${(caseItem.status || 'Pending').toLowerCase().replace(/\s+/g, '-')}`}>
+                                        {caseItem.status || 'Pending'}
                                     </div>
                                     <ChevronRight size={18} className="chevron-gray" />
                                 </div>
                             ))
                         ) : (
                             <div className="no-results">
-                                <p>No patients found</p>
+                                <p>{loading ? 'Loading cases...' : 'No patients found'}</p>
                             </div>
                         )}
                     </div>
                 </div>
+
+                {contextMenu.visible && (
+                    <div 
+                        className="context-menu" 
+                        style={{ top: contextMenu.y, left: contextMenu.x }}
+                    >
+                        <div className="context-menu-item delete" onClick={handleDelete}>
+                            <Trash2 size={16} />
+                            Delete Case
+                        </div>
+                    </div>
+                )}
             </div>
         </Layout>
     );

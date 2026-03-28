@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import {
     Activity, ChevronLeft, ChevronRight, Upload, FileText, CheckCircle, Database,
     Plus, Clock, Shield, AlertTriangle, Search, Filter, MoreHorizontal,
-    Image, MousePointer, Info, Check, Zap, ChevronDown, Calendar, UploadCloud, X, Brain
+    Image, MousePointer, Info, Check, Zap, ChevronDown, Calendar, UploadCloud, X, Brain, Loader2
 } from 'lucide-react';
 import caseService from '../services/CaseService';
 import '../styles/NewCase.css';
@@ -14,28 +14,169 @@ const NewCase = () => {
     const [step, setStep] = useState(1);
     const [formData, setFormData] = useState({
         ...caseService.getCaseData(),
-        primarySystem: caseService.getCaseData().primarySystem || 'Cardiovascular',
-        interventionType: caseService.getCaseData().interventionType || 'Non-Invasive',
-        monitoringSchedule: caseService.getCaseData().monitoringSchedule || 'Standard',
-        adjuvantTherapy: caseService.getCaseData().adjuvantTherapy || 'Not Required'
+        smokingStatus: caseService.getCaseData().smokingStatus || '',
+        primarySystem: caseService.getCaseData().primarySystem || '',
+        interventionType: caseService.getCaseData().interventionType || '',
+        monitoringLevel: caseService.getCaseData().monitoringLevel || '',
+        adjuvantTherapyRequired: caseService.getCaseData().adjuvantTherapyRequired === undefined ? null : caseService.getCaseData().adjuvantTherapyRequired,
     });
+
+    React.useEffect(() => {
+        if (!id) {
+            caseService.reset();
+            setFormData({
+                ...caseService.getCaseData(),
+                smokingStatus: '',
+                primarySystem: '',
+                interventionType: '',
+                monitoringLevel: '',
+                adjuvantTherapyRequired: null,
+            });
+        }
+    }, [id]);
     const [showSmokingDropdown, setShowSmokingDropdown] = useState(false);
     const [showActivityDropdown, setShowActivityDropdown] = useState(false);
     const [showGlucoseDropdown, setShowGlucoseDropdown] = useState(false);
     const [showMedicationDropdown, setShowMedicationDropdown] = useState(false);
     const [showTypeDropdown, setShowTypeDropdown] = useState(false);
 
-    const handleRunPrediction = () => {
-        // Here we would typically save the case data to the backend before navigating
-        navigate('/prediction');
+    const [loading, setLoading] = useState(false);
+    const [statusMessage, setStatusMessage] = useState('');
+
+    const handleRunPrediction = async () => {
+        setLoading(true);
+        setStatusMessage('Completing final assessment...');
+        try {
+            // Save final form data before prediction (handles steps 15-19)
+            const savedCase = await caseService.saveCase();
+            
+            setStatusMessage('AI is analyzing case parameters...');
+            // Ensure we have a valid ID (from Step 7 save or final save)
+            const caseId = savedCase.id || formData.id || caseService.getCaseData().id;
+            
+            if (!caseId) {
+                alert('Case ID not found. Please ensure step 7 was completed.');
+                setLoading(false);
+                return;
+            }
+
+            const results = await caseService.predict(caseId);
+            
+            // Update local service data with final results (backend returns {message, case, explainability})
+            const caseData = results.case || results;
+            caseService.update(caseData); 
+            
+            // Store explainability data if present
+            if (results.explainability) {
+                caseService.update({ explainability: results.explainability });
+            }
+
+            navigate('/prediction');
+        } catch (error) {
+            console.error('Failed to run prediction:', error);
+            const errorMsg = error.response?.data?.error || error.message || 'Unknown error';
+            alert(`Failed to run prediction: ${errorMsg}`);
+        } finally {
+            setLoading(false);
+        }
     };
 
-    const handleNext = () => {
-        caseService.update(formData); // Keep this to save current step data
+    const handleNext = async () => {
+        // Validation logic
+        if (step === 1) {
+            if (!formData.patientName || !formData.date) {
+                alert('Please provide Patient Name/ID and Date');
+                return;
+            }
+        }
+        if (step === 2) {
+            if (!formData.age || !formData.gender || !formData.bloodGroup || !formData.smokingStatus || !formData.bmi) {
+                alert('Please complete all patient demographic details');
+                return;
+            }
+        }
+        if (step === 5) {
+            if (!formData.primarySystem) {
+                alert('Please select a primary body system');
+                return;
+            }
+        }
+
+        caseService.update(formData); 
+        
+        // Critical Steps for Backend Integration
+        if (step === 7) {
+            setLoading(true);
+            setStatusMessage('Saving patient assessment...');
+            try {
+                const savedCase = await caseService.saveCase();
+                setFormData(prev => ({ ...prev, id: savedCase.id }));
+            } catch (error) {
+                console.error('Failed to create case:', error);
+                const errorMsg = error.response?.data ? JSON.stringify(error.response.data) : (error.message || 'Unknown error');
+                alert(`Failed to save assessment: ${errorMsg}`);
+                setLoading(false);
+                return;
+            }
+            setLoading(false);
+        }
+
+        if (step === 10) {
+            setLoading(true);
+            setStatusMessage('AI Extracting Tissue Data...');
+            try {
+                const results = await caseService.analyzeTissue(formData.id);
+                // Update both service and local state with camelCase results from backend
+                caseService.update(results);
+                setFormData(caseService.getCaseData());
+            } catch (error) {
+                console.error('Tissue analysis failed:', error);
+            }
+            setLoading(false);
+        }
+
+        if (step === 12) {
+            setStep(14); // Skip heatmap
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        if (step === 15) {
+            if (!formData.primaryMedication || !formData.treatmentType) {
+                alert('Please select primary medication and treatment type');
+                return;
+            }
+        }
+        if (step === 16) {
+            if (!formData.dosage || !formData.duration) {
+                alert('Please specify dosage and duration');
+                return;
+            }
+        }
+        if (step === 17) {
+            if (!formData.interventionType) {
+                alert('Please select an intervention type');
+                return;
+            }
+        }
+        if (step === 18) {
+            if (!formData.monitoringLevel) {
+                alert('Please select a monitoring level');
+                return;
+            }
+        }
+        if (step === 19) {
+            if (formData.adjuvantTherapyRequired === null) {
+                alert('Please specify if adjuvant therapy is required');
+                return;
+            }
+        }
+
         if (step === 20) {
             handleRunPrediction();
             return;
         }
+        
         if (step < 20) {
             setStep(step + 1);
             window.scrollTo(0, 0);
@@ -43,6 +184,10 @@ const NewCase = () => {
     };
 
     const handleBack = () => {
+        if (step === 20) {
+            setStep(7); // Jump back to edit from review
+            return;
+        }
         if (step > 1) {
             setStep(step - 1);
             window.scrollTo(0, 0);
@@ -53,6 +198,8 @@ const NewCase = () => {
 
     const updateField = (field, value) => {
         setFormData(prev => ({ ...prev, [field]: value }));
+        if (field === 'smokingStatus') setShowSmokingDropdown(false);
+        if (field === 'physicalActivity') setShowActivityDropdown(false);
     };
 
     const toggleCondition = (condition) => {
@@ -144,7 +291,7 @@ const NewCase = () => {
                             <label className="field-label" style={{ marginTop: '20px' }}>Smoking Status</label>
                             <div className="dropdown-container">
                                 <div className="dropdown-trigger" onClick={() => setShowSmokingDropdown(!showSmokingDropdown)}>
-                                    <span>{formData.smokingStatus || 'Non-smoker'}</span>
+                                    <span>{formData.smokingStatus || 'Select Smoking Status'}</span>
                                     <ChevronDown size={20} color="#64748B" style={{ transform: showSmokingDropdown ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                                 </div>
                                 {showSmokingDropdown && (
@@ -246,7 +393,7 @@ const NewCase = () => {
                                 <span className="condition-label">Sedentary Lifestyle</span>
                             </div>
 
-                            <div style={{ marginTop: '12px' }}>
+                            <div style={{ marginTop: '24px', borderTop: '1px solid #F1F5F9', paddingTop: '24px' }}>
                                 <label className="field-label">Physical Activity Level</label>
                                 <div className="dropdown-container">
                                     <div className="dropdown-trigger" onClick={() => setShowActivityDropdown(!showActivityDropdown)}>
@@ -330,7 +477,7 @@ const NewCase = () => {
                                 ))}
                             </div>
 
-                            <div style={{ marginTop: '24px' }}>
+                            <div style={{ marginTop: '24px', borderTop: '1px solid #F1F5F9', paddingTop: '24px' }}>
                                 <label className="field-label">Fasting Glucose (mg/dL)</label>
                                 <div className="dropdown-container">
                                     <div className="dropdown-trigger" onClick={() => setShowGlucoseDropdown(!showGlucoseDropdown)}>
@@ -448,6 +595,11 @@ const NewCase = () => {
                                     const file = e.target.files[0];
                                     if (file) {
                                         updateField('imagingFile', file.name);
+                                        const size = file.size;
+                                        const formattedSize = size > 1024 * 1024 
+                                            ? `${(size / (1024 * 1024)).toFixed(1)} MB` 
+                                            : `${(size / 1024).toFixed(1)} KB`;
+                                        updateField('fileSize', formattedSize);
                                         const url = URL.createObjectURL(file);
                                         updateField('previewUrl', url);
                                         updateField('files', [file]); // Add to files array for step 20
@@ -479,7 +631,7 @@ const NewCase = () => {
                             </div>
                             <div className="file-info-main">
                                 <span className="filename-text">{formData.imagingFile || 'scan_data.zip'}</span>
-                                <span className="file-details-text">245 MB • Ready to upload</span>
+                                <span className="file-details-text">{formData.fileSize || '245 MB'} • Ready to upload</span>
                             </div>
                             <button className="card-close-btn" onClick={() => {
                                 updateField('imagingFile', '');
@@ -569,14 +721,18 @@ const NewCase = () => {
                             <div className="summary-card-mini">
                                 <FileText size={32} className="card-icon-blue" />
                                 <span className="card-label-small">Tissue Density</span>
-                                <span className="card-value-large">High</span>
-                                <span className="status-badge green">Normal</span>
+                                <span className="card-value-large">{formData.tissueDensity || 'High'}</span>
+                                <span className={`status-badge ${formData.tissueDensity?.toLowerCase() === 'normal' || !formData.tissueDensity ? 'green' : 'orange'}`}>
+                                    {formData.tissueDensity?.toLowerCase() === 'normal' || !formData.tissueDensity ? 'Normal' : 'Elevated'}
+                                </span>
                             </div>
                             <div className="summary-card-mini">
                                 <Plus size={32} className="card-icon-blue" />
                                 <span className="card-label-small">Calcification</span>
-                                <span className="card-value-large">Minimal</span>
-                                <span className="status-badge blue">Optimal</span>
+                                <span className="card-value-large">{formData.calcification || 'Minimal'}</span>
+                                <span className={`status-badge ${formData.calcification?.toLowerCase() === 'minimal' || !formData.calcification ? 'blue' : 'orange'}`}>
+                                    {formData.calcification?.toLowerCase() === 'minimal' || !formData.calcification ? 'Optimal' : 'Caution'}
+                                </span>
                             </div>
                         </div>
 
@@ -585,28 +741,28 @@ const NewCase = () => {
                             <div className="progress-group">
                                 <div className="progress-info">
                                     <span className="progress-label">Healthy Tissue</span>
-                                    <span className="progress-value">85%</span>
+                                    <span className="progress-value">{formData.healthyTissuePct || 85}%</span>
                                 </div>
                                 <div className="progress-bar-container">
-                                    <div className="progress-bar-fill green" style={{ width: '85%' }}></div>
+                                    <div className="progress-bar-fill green" style={{ width: `${formData.healthyTissuePct || 85}%` }}></div>
                                 </div>
                             </div>
                             <div className="progress-group">
                                 <div className="progress-info">
                                     <span className="progress-label">Fibrous Tissue</span>
-                                    <span className="progress-value">10%</span>
+                                    <span className="progress-value">{formData.fibrousTissuePct || 10}%</span>
                                 </div>
                                 <div className="progress-bar-container">
-                                    <div className="progress-bar-fill blue" style={{ width: '10%' }}></div>
+                                    <div className="progress-bar-fill blue" style={{ width: `${formData.fibrousTissuePct || 10}%` }}></div>
                                 </div>
                             </div>
                             <div className="progress-group">
                                 <div className="progress-info">
                                     <span className="progress-label">Inflamed Tissue</span>
-                                    <span className="progress-value">5%</span>
+                                    <span className="progress-value">{formData.inflamedTissuePct || 5}%</span>
                                 </div>
                                 <div className="progress-bar-container">
-                                    <div className="progress-bar-fill orange" style={{ width: '5%' }}></div>
+                                    <div className="progress-bar-fill orange" style={{ width: `${formData.inflamedTissuePct || 5}%` }}></div>
                                 </div>
                             </div>
                         </div>
@@ -623,13 +779,13 @@ const NewCase = () => {
                             <div className="summary-card-mini">
                                 <Plus size={32} className="card-icon-blue" />
                                 <span className="card-label-small" style={{ color: '#1E293B', fontWeight: 'bold', fontSize: '16px' }}>Cellularity</span>
-                                <span className="card-value-large text-blue">Normal</span>
+                                <span className="card-value-large text-blue">{formData.cellularity || 'Normal'}</span>
                                 <span className="text-muted-small">Density</span>
                             </div>
                             <div className="summary-card-mini" style={{ borderColor: '#F1F5F9' }}>
                                 <Check size={32} style={{ color: '#9333EA', marginBottom: '12px' }} />
                                 <span className="card-label-small" style={{ color: '#1E293B', fontWeight: 'bold', fontSize: '16px' }}>Vascularity</span>
-                                <span className="card-value-large text-purple">Good</span>
+                                <span className="card-value-large text-purple">{formData.vascularityPerfusion || 'Good'}</span>
                                 <span className="text-muted-small">Perfusion</span>
                             </div>
                         </div>
@@ -639,65 +795,35 @@ const NewCase = () => {
                             <div className="progress-group">
                                 <div className="progress-info">
                                     <span className="progress-label">Type A Cells</span>
-                                    <span className="progress-value">15%</span>
+                                    <span className="progress-value">{formData.typeACellsPct || 15}%</span>
                                 </div>
                                 <div className="progress-bar-container">
-                                    <div className="progress-bar-fill dark" style={{ width: '15%' }}></div>
+                                    <div className="progress-bar-fill dark" style={{ width: `${formData.typeACellsPct || 15}%` }}></div>
                                 </div>
                             </div>
                             <div className="progress-group">
                                 <div className="progress-info">
                                     <span className="progress-label">Type B Cells</span>
-                                    <span className="progress-value">60%</span>
+                                    <span className="progress-value">{formData.typeBCellsPct || 60}%</span>
                                 </div>
                                 <div className="progress-bar-container">
-                                    <div className="progress-bar-fill blue" style={{ width: '60%' }}></div>
+                                    <div className="progress-bar-fill blue" style={{ width: `${formData.typeBCellsPct || 60}%` }}></div>
                                 </div>
                             </div>
                             <div className="progress-group">
                                 <div className="progress-info">
                                     <span className="progress-label">Type C Cells</span>
-                                    <span className="progress-value">25%</span>
+                                    <span className="progress-value">{formData.typeCCellsPct || 25}%</span>
                                 </div>
                                 <div className="progress-bar-container">
-                                    <div className="progress-bar-fill yellow" style={{ width: '25%' }}></div>
+                                    <div className="progress-bar-fill yellow" style={{ width: `${formData.typeCCellsPct || 25}%` }}></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 );
             case 13:
-                return (
-                    <div className="step-content dark-bg">
-                        <div className="analysis-header" style={{ textAlign: 'left' }}>
-                            <h2 className="analysis-title" style={{ color: 'white' }}>Risk / Inflammation Heatmap</h2>
-                            <p className="analysis-subtitle" style={{ color: '#94A3B8' }}>Color-coded risk areas</p>
-                        </div>
-
-                        <div className="heatmap-card-wrapper">
-                            <div className="heatmap-gradient-main"></div>
-
-                            <div className="legend-overlay-card">
-                                <div className="legend-row-mini">
-                                    <div className="legend-box-color" style={{ backgroundColor: '#EF4444' }}></div>
-                                    <span className="legend-text-white">High Risk</span>
-                                </div>
-                                <div className="legend-row-mini">
-                                    <div className="legend-box-color" style={{ backgroundColor: '#F59E0B' }}></div>
-                                    <span className="legend-text-white">Moderate</span>
-                                </div>
-                                <div className="legend-row-mini">
-                                    <div className="legend-box-color" style={{ backgroundColor: '#10B981' }}></div>
-                                    <span className="legend-text-white">Low Risk</span>
-                                </div>
-                                <div className="legend-row-mini">
-                                    <div className="legend-box-color" style={{ backgroundColor: '#3B82F6' }}></div>
-                                    <span className="legend-text-white">Normal</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                );
+                return null;
             case 14:
                 return (
                     <div className="step-content">
@@ -716,19 +842,19 @@ const NewCase = () => {
                             <div className="parameters-grid-container">
                                 <div className="parameter-item-card">
                                     <span className="parameter-label">Tissue Density</span>
-                                    <span className="parameter-value">Normal</span>
+                                    <span className="parameter-value">{formData.tissueDensity || 'Normal'}</span>
                                 </div>
                                 <div className="parameter-item-card">
                                     <span className="parameter-label">Calcification</span>
-                                    <span className="parameter-value">Minimal</span>
+                                    <span className="parameter-value">{formData.calcification || 'Minimal'}</span>
                                 </div>
                                 <div className="parameter-item-card">
                                     <span className="parameter-label">Vascularity</span>
-                                    <span className="parameter-value">Good</span>
+                                    <span className="parameter-value">{formData.vascularityPerfusion || 'Good'}</span>
                                 </div>
                                 <div className="parameter-item-card">
                                     <span className="parameter-label">Inflammation</span>
-                                    <span className="parameter-value">None</span>
+                                    <span className="parameter-value">{formData.inflamedTissuePct > 10 ? 'Elevated' : 'None'}</span>
                                 </div>
                             </div>
                         </div>
@@ -747,7 +873,7 @@ const NewCase = () => {
                                 <label className="field-label" style={{ fontWeight: 'bold' }}>Primary Medication / Therapy</label>
                                 <div className="dropdown-container">
                                     <div className="dropdown-trigger" onClick={() => setShowMedicationDropdown(!showMedicationDropdown)}>
-                                        <span>{formData.primaryMedication || 'ACE Inhibitors'}</span>
+                                        <span>{formData.primaryMedication || 'Select Medication'}</span>
                                         <ChevronDown size={20} color="#0F172A" />
                                     </div>
                                     {showMedicationDropdown && (
@@ -773,7 +899,7 @@ const NewCase = () => {
                                 <label className="field-label" style={{ fontWeight: 'bold' }}>Treatment Type</label>
                                 <div className="dropdown-container">
                                     <div className="dropdown-trigger" onClick={() => setShowTypeDropdown(!showTypeDropdown)}>
-                                        <span>{formData.treatmentType || 'Preventative'}</span>
+                                        <span>{formData.treatmentType || 'Select Treatment Type'}</span>
                                         <ChevronDown size={20} color="#0F172A" />
                                     </div>
                                     {showTypeDropdown && (
@@ -871,17 +997,17 @@ const NewCase = () => {
                         </div>
 
                         <div
-                            className={`intervention-option-card ${formData.monitoringSchedule === 'Intensive' ? 'selected' : ''}`}
-                            onClick={() => updateField('monitoringSchedule', 'Intensive')}
+                            className={`intervention-option-card ${formData.monitoringLevel === 'Intensive' ? 'selected' : ''}`}
+                            onClick={() => updateField('monitoringLevel', 'Intensive')}
                         >
                             <h3 className="intervention-title">Intensive Monitoring</h3>
                             <p className="intervention-description">Daily check-ins and weekly labs.</p>
                         </div>
 
                         <div
-                            className={`intervention-option-card ${formData.monitoringSchedule === 'Standard' ? 'selected' : ''}`}
+                            className={`intervention-option-card ${formData.monitoringLevel === 'Standard' ? 'selected' : ''}`}
                             style={{ marginTop: '16px' }}
-                            onClick={() => updateField('monitoringSchedule', 'Standard')}
+                            onClick={() => updateField('monitoringLevel', 'Standard')}
                         >
                             <h3 className="intervention-title">Standard Monitoring</h3>
                             <p className="intervention-description">Monthly check-ins and quarterly labs.</p>
@@ -897,17 +1023,17 @@ const NewCase = () => {
                         </div>
 
                         <div
-                            className={`intervention-option-card ${formData.adjuvantTherapy === 'Required' ? 'selected' : ''}`}
-                            onClick={() => updateField('adjuvantTherapy', 'Required')}
+                            className={`intervention-option-card ${formData.adjuvantTherapyRequired === true ? 'selected' : ''}`}
+                            onClick={() => updateField('adjuvantTherapyRequired', true)}
                         >
                             <h3 className="intervention-title">Yes, Therapy Required</h3>
                             <p className="intervention-description">Physical therapy or dietary counseling needed.</p>
                         </div>
 
                         <div
-                            className={`intervention-option-card ${formData.adjuvantTherapy === 'Not Required' ? 'selected' : ''}`}
+                            className={`intervention-option-card ${formData.adjuvantTherapyRequired === false ? 'selected' : ''}`}
                             style={{ marginTop: '16px' }}
-                            onClick={() => updateField('adjuvantTherapy', 'Not Required')}
+                            onClick={() => updateField('adjuvantTherapyRequired', false)}
                         >
                             <h3 className="intervention-title">No Additional Therapy</h3>
                             <p className="intervention-description">Standard protocol is sufficient.</p>
@@ -931,7 +1057,7 @@ const NewCase = () => {
                             <div className="summary-row">
                                 <span className="summary-label">PATIENT</span>
                                 <span className="summary-value">
-                                    {formData.patientName || 'Default Patient'} (ID: {formData.patientId || 'P-1024'})
+                                    {formData.patientName || 'Not specified'} (ID: {formData.patientId || 'New Assessment'})
                                 </span>
                             </div>
 
@@ -959,7 +1085,12 @@ const NewCase = () => {
                             <div className="summary-row">
                                 <span className="summary-label">TREATMENT PLAN</span>
                                 <span className="summary-value">
-                                    {formData.interventionType || 'Non-Invasive'}, {formData.monitoringSchedule || 'Standard'}, {formData.adjuvantTherapy === 'Required' ? 'Adjuvant Required' : 'No Adjuvant'}
+                                    {formData.primaryMedication || 'ACE Inhibitors'} 
+                                    {formData.dosage ? ` (${formData.dosage}mg)` : ''} 
+                                    {formData.duration ? ` for ${formData.duration} weeks` : ''}
+                                    <br />
+                                    {formData.treatmentType || 'Preventative'}, {formData.interventionType || 'Non-Invasive'}, {formData.monitoringLevel || 'Standard'} Monitoring
+                                    {formData.adjuvantTherapyRequired ? ', Adjuvant Required' : ''}
                                 </span>
                             </div>
                         </div>
@@ -984,6 +1115,13 @@ const NewCase = () => {
 
     return (
         <div className="new-case-root">
+            {loading && (
+                <div className="loading-overlay">
+                    <div className="loader-spinner"></div>
+                    <p className="loading-message">{statusMessage}</p>
+                    <p className="loading-submessage">This may take a few moments...</p>
+                </div>
+            )}
             {/* Header Toolbar */}
             <header className="step-header">
                 <div className="toolbar-left" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -1011,7 +1149,7 @@ const NewCase = () => {
                         {step === 7 ? 'Edit Assessment' : (step === 12 ? 'Back to Overview' : 'Back')}
                     </button>
                     <button className="footer-btn primary" onClick={handleNext} style={step === 7 ? { flex: 2 } : {}}>
-                        {step === 7 ? 'Save & Continue to Imaging' : (step === 8 || step === 9 ? 'Upload & Analyze' : (step === 10 ? 'Extract Tissue Data' : (step === 11 ? 'View Micro-Structure Analysis' : (step === 12 ? 'Continue to Heatmap' : (step === 13 ? 'Confirm Analysis' : (step === 14 ? 'Proceed to Treatment Planning' : (step === 15 ? 'Next: Dosage & Duration' : (step === 16 ? 'Next: Intervention Type' : (step === 17 ? 'Next: Monitoring Schedule' : (step === 18 ? 'Next: Adjuvant Therapy' : (step === 19 ? 'Review Case' : 'Next')))))))))))}
+                        {step === 7 ? 'Save & Continue to Imaging' : (step === 8 || step === 9 ? 'Upload & Analyze' : (step === 10 ? 'Extract Tissue Data' : (step === 11 ? 'View Micro-Structure Analysis' : (step === 12 ? 'Confirm Analysis' : (step === 14 ? 'Proceed to Treatment Planning' : (step === 15 ? 'Next: Dosage & Duration' : (step === 16 ? 'Next: Intervention Type' : (step === 17 ? 'Next: Monitoring Schedule' : (step === 18 ? 'Next: Adjuvant Therapy' : (step === 19 ? 'Review Case' : 'Next'))))))))))}
                     </button>
                 </footer>
             )}

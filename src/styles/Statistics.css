@@ -72,7 +72,7 @@
 .chart-container {
     display: flex;
     gap: 16px;
-    height: 220dp;
+    height: 220px;
     margin-bottom: 8px;
 }
 

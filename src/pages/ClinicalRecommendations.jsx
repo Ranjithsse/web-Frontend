@@ -3,8 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, AlertCircle } from 'lucide-react';
 import '../styles/ClinicalRecommendations.css';
 
+import caseService from '../services/CaseService';
+
 const ClinicalRecommendations = () => {
     const navigate = useNavigate();
+    const caseData = caseService.getCaseData();
+    const recommendations = caseData.clinicalRecommendations || [
+        "Patient must cease smoking to maintain predicted health outcomes.",
+        "Potential interaction with current blood pressure medication. Monitor potassium levels."
+    ];
 
     return (
         <div className="recommendations-root">
@@ -19,22 +26,15 @@ const ClinicalRecommendations = () => {
                 <div className="recommendations-main">
                     <div className="section-header-warning">
                         <AlertCircle color="#DC2626" size={24} />
-                        <h2 className="section-header-title">Contraindications</h2>
+                        <h2 className="section-header-title">Clinical Advice</h2>
                     </div>
 
-                    <div className="reco-card warning">
-                        <h3 className="reco-card-title">Smoking Advisory</h3>
-                        <p className="reco-card-desc">
-                            Patient must cease smoking to maintain predicted health outcomes.
-                        </p>
-                    </div>
-
-                    <div className="reco-card standard">
-                        <h3 className="reco-card-title">Drug Interactions</h3>
-                        <p className="reco-card-desc">
-                            Potential interaction with current blood pressure medication. Monitor potassium levels.
-                        </p>
-                    </div>
+                    {recommendations.map((reco, index) => (
+                        <div key={index} className={`reco-card ${index === 0 ? 'warning' : 'standard'}`}>
+                            <h3 className="reco-card-title">Recommendation {index + 1}</h3>
+                            <p className="reco-card-desc">{reco}</p>
+                        </div>
+                    ))}
 
                     <button
                         className="add-notes-btn"

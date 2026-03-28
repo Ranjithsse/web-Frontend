@@ -2,10 +2,19 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import '../styles/ThreeYearPrediction.css';
+import caseService from '../services/CaseService';
 
 const ThreeYearPrediction = () => {
     const navigate = useNavigate();
-    const probability = 95.4;
+    const caseData = caseService.getCaseData();
+
+    const getProb = (val) => {
+        if (!val) return 95.4;
+        const num = parseFloat(val.toString().replace('%', ''));
+        return isNaN(num) ? 95.4 : num;
+    };
+
+    const probability = getProb(caseData.threeYearPrediction);
     const strokeDasharray = (probability / 100) * (2 * Math.PI * 90); // radius is 90
 
     return (
@@ -48,7 +57,7 @@ const ThreeYearPrediction = () => {
                     <div className="analysis-card">
                         <h2 className="analysis-card-title">Mid-Term Analysis</h2>
                         <p className="analysis-card-description">
-                            Slight reduction in probability due to smoking history, but remains well within success parameters.
+                            {caseData.threeYearInsight || "Slight reduction in probability over time, but remains within success parameters."}
                         </p>
                     </div>
 

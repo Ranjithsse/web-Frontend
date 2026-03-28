@@ -9,7 +9,7 @@ const ProfileSettings = () => {
 
     // State management for form items
     const [settings, setSettings] = useState({
-        emailNotifications: true,
+        // emailNotifications removed
         predictionSensitivity: 'Standard (Balanced)',
         showConfidenceIntervals: true,
         includeExperimentalModels: false
@@ -52,19 +52,7 @@ const ProfileSettings = () => {
                         <h3>Account & Practice</h3>
                     </div>
                     <div className="section-content">
-                        <div className="setting-item">
-                            <div className="setting-info">
-                                <span className="setting-title">Email Notifications</span>
-                                <span className="setting-description">Daily summaries & high risk alerts</span>
-                            </div>
-                            <input
-                                type="checkbox"
-                                name="emailNotifications"
-                                className="custom-checkbox"
-                                checked={settings.emailNotifications}
-                                onChange={handleCheckboxChange}
-                            />
-                        </div>
+
                     </div>
                 </section>
 

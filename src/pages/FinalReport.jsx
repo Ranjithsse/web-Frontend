@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Download, Share2, Printer, CheckCircle } from 'lucide-react';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 import Layout from '../components/Layout';
 import caseService from '../services/CaseService';
 import '../styles/Report.css';
@@ -9,22 +11,63 @@ const FinalReport = () => {
     const navigate = useNavigate();
     const { id } = useParams();
     const caseData = caseService.getCaseData();
+    const reportRef = useRef();
+    const [displayData, setDisplayData] = React.useState(caseService.getCaseData());
+    const [loading, setLoading] = React.useState(false);
 
-    // In a real app, you'd fetch by ID if provided, otherwise use current session data
-    const displayData = (id && id !== 'current') ? {
-        patientName: id === '1' ? 'John Doe' : id === '2' ? 'Jane Smith' : id === '3' ? 'Robert Wilson' : id === '4' ? 'Michael Brown' : 'Emily Davis',
-        age: id === '1' ? '45' : id === '2' ? '32' : id === '3' ? '58' : id === '4' ? '62' : '29',
-        gender: (id === '2' || id === '5') ? 'Female' : 'Male',
-        bloodGroup: 'A+',
-        date: 'Mar 02, 2026',
-        providerNotes: "Condition is stable. Recommended standard follow-up. Maintain current protocol.",
-        riskScore: 12,
-        riskLevel: 'Low',
-        accuracy: 96.5,
-        primaryMedication: 'ACE Inhibitors',
-        interventionType: 'Non-Invasive',
-        monitoringSchedule: 'Standard'
-    } : caseData;
+    React.useEffect(() => {
+        const loadCase = async () => {
+            if (id && id !== 'current') {
+                try {
+                    setLoading(true);
+                    const data = await caseService.fetchCaseById(id);
+                    setDisplayData(data);
+                    setLoading(false);
+                } catch (error) {
+                    console.error('Error fetching report:', error);
+                    setLoading(false);
+                }
+            } else {
+                setDisplayData(caseService.getCaseData());
+            }
+        };
+        loadCase();
+    }, [id]);
+
+    const handleDownload = async () => {
+        const element = reportRef.current;
+        if (!element) return;
+
+        try {
+            const canvas = await html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                logging: false,
+                backgroundColor: '#ffffff'
+            });
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const imgProps = pdf.getImageProperties(imgData);
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            const fileName = `${displayData.patientName || 'Report'}_${displayData.patientId || id || 'Details'}.pdf`.replace(/\s+/g, '_');
+            pdf.save(fileName);
+        } catch (error) {
+            console.error('Error generating PDF:', error);
+        }
+    };
+
+    const handleExportAndShare = async () => {
+        await handleDownload();
+        navigate('/download-complete');
+    };
 
     return (
         <div className="report-root">
@@ -40,20 +83,20 @@ const FinalReport = () => {
                     <div className="report-top-row">
                         <h2 className="report-main-title">Health Report</h2>
                         <div className="report-actions">
-                            <button className="icon-btn-muted" onClick={() => navigate('/download-report')}>
+                            <button className="icon-btn-muted" onClick={handleDownload} title="Download PDF">
                                 <Download size={24} />
                             </button>
                         </div>
                     </div>
 
-                    <div className="report-card">
+                    <div className="report-card" ref={reportRef}>
                         <div className="card-header">
                             <div className="hospital-brand">
                                 <div className="mini-logo-card">HP</div>
                                 <span className="brand-name">Health Monitor</span>
                             </div>
                             <div className="report-meta">
-                                <span className="patient-id">PATIENT #{id || '1024'}</span>
+                                <span className="patient-id">PATIENT #{displayData.patientId || id || '1024'}</span>
                                 <span className="report-date">{displayData.date || 'Jan 24, 2025'}</span>
                             </div>
                         </div>
@@ -86,7 +129,7 @@ const FinalReport = () => {
                             <h4 className="section-label">AI Prediction</h4>
                             <div className={`prediction-box ${displayData.riskLevel?.toLowerCase() === 'low' ? 'success' : 'warning'}`}>
                                 <div className="prediction-main">
-                                    <span className="probability">98.2% Stability Probability</span>
+                                    <span className="probability">{displayData.oneYearPrediction || '98.2%'} Stability Probability</span>
                                     <span className="timeframe">(1-Year)</span>
                                 </div>
                                 <div className="risk-level">Risk Level: {displayData.riskLevel || 'Low'}</div>
@@ -106,7 +149,7 @@ const FinalReport = () => {
                                 </div>
                                 <div className="plan-item">
                                     <span className="plan-text">Monitoring: </span>
-                                    <span className="plan-value">{displayData.monitoringSchedule || 'Standard'}</span>
+                                    <span className="plan-value">{displayData.monitoringLevel || 'Standard Monitoring'}</span>
                                 </div>
                             </div>
                         </section>
@@ -120,7 +163,7 @@ const FinalReport = () => {
                     </div>
 
                     <div className="report-footer-actions">
-                        <button className="gen-report-btn primary" onClick={() => navigate('/export-share')}>
+                        <button className="gen-report-btn primary" onClick={handleExportAndShare}>
                             Export & Share
                         </button>
                         <button className="gen-report-btn secondary" onClick={() => navigate('/home')}>

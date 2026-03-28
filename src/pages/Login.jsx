@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import '../styles/Auth.css';
+import api from '../services/api';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -9,26 +10,69 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
+    const [emailError, setEmailError] = useState(false);
+    const [passwordError, setPasswordError] = useState(false);
+
     const handleLogin = async (e) => {
         e.preventDefault();
         setError('');
+        setEmailError(false);
+        setPasswordError(false);
 
-        if (!email) {
-            setError('Email is required');
+        // 3. Empty Field Check
+        if (!email || !password) {
+            setError('Please fill all required fields.');
+            if (!email) setEmailError(true);
+            if (!password) setPasswordError(true);
             return;
         }
-        if (!password) {
-            setError('Password is required');
+
+        // 1. Email Address Validation
+        if (!email.endsWith('@gmail.com')) {
+            setError('Please enter a valid Gmail address (example@gmail.com).');
+            setEmailError(true);
+            return;
+        }
+
+        // 2. Password Validation
+        if (password.length < 8) {
+            setError('Password must be at least 8 characters.');
+            setPasswordError(true);
             return;
         }
 
         setLoading(true);
-        // Simulation of API call
-        setTimeout(() => {
+        try {
+            const response = await api.post('login/', {
+                email,
+                password
+            });
+            
+            // Store the token
+            localStorage.setItem('token', response.data.access);
+            localStorage.setItem('user', JSON.stringify(response.data.user || { email }));
+            
             setLoading(false);
-            // For now, just navigate to home
+            // 7. Success
+            alert('Login Successful');
             navigate('/home');
-        }, 1000);
+        } catch (err) {
+            setLoading(false);
+            const backendError = err.response?.data?.error;
+            
+            // 4. Wrong Password Handling & 5. Invalid Login
+            if (backendError === 'Incorrect password. Please try again.') {
+                setError('Incorrect password. Please try again.');
+                setPasswordError(true);
+            } else if (backendError === 'Invalid email or password.') {
+                setError('Invalid email or password.');
+                setEmailError(true);
+                setPasswordError(true);
+            } else {
+                setError(backendError || 'Login failed. Please check your credentials.');
+            }
+            console.error('Login error:', err);
+        }
     };
 
     return (
@@ -46,10 +90,13 @@ const Login = () => {
                         <label className="input-label">Email Address</label>
                         <input
                             type="email"
-                            className="auth-input"
+                            className={`auth-input ${emailError ? 'error-input' : ''}`}
                             placeholder="Enter your email"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) => {
+                                setEmail(e.target.value);
+                                if (emailError) setEmailError(false);
+                            }}
                         />
                     </div>
 
@@ -57,18 +104,16 @@ const Login = () => {
                         <label className="input-label">Password</label>
                         <input
                             type="password"
-                            className="auth-input"
+                            className={`auth-input ${passwordError ? 'error-input' : ''}`}
                             placeholder="Enter your password"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) => {
+                                setPassword(e.target.value);
+                                if (passwordError) setPasswordError(false);
+                            }}
                         />
                     </div>
 
-                    <div className="auth-helper">
-                        <Link to="/forgot-password" style={{ color: '#3B82F6', fontWeight: 'bold' }}>
-                            Forgot Password?
-                        </Link>
-                    </div>
 
                     {error && <p className="error-message">{error}</p>}
 

@@ -1,17 +1,43 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Settings, Bell, Trophy, Shield, HelpCircle, LogOut } from 'lucide-react';
+import { User as UserIcon, Settings, Bell, Trophy, Shield, HelpCircle, LogOut } from 'lucide-react';
 import Layout from '../components/Layout';
 import '../styles/Profile.css';
+import api from '../services/api';
 
 const Profile = () => {
     const navigate = useNavigate();
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || '{}'));
+    const [stats, setStats] = useState([
+        { label: 'Total Patients', value: '0' },
+        { label: 'Cases Solved', value: '0' },
+        { label: 'Prediction Accuracy', value: '98%' }
+    ]);
 
-    const stats = [
-        { label: 'Total Patients', value: '1,248' },
-        { label: 'Cases Solved', value: '856' },
-        { label: 'Prediction Accuracy', value: '94.2%' }
-    ];
+    useEffect(() => {
+        const fetchProfileStats = async () => {
+            try {
+                const res = await api.get('/dashboard-stats/');
+                setStats([
+                    { label: 'Total Patients', value: res.data.total_patients || 0 },
+                    { label: 'Cases Solved', value: res.data.completed_cases || 0 },
+                    { label: 'Prediction Accuracy', value: `${res.data.accuracy || 98}%` }
+                ]);
+                // Update local user state if extra info is available
+                if (res.data.hospital_name || res.data.specialization) {
+                    setUser(prev => ({
+                        ...prev,
+                        hospital_name: res.data.hospital_name,
+                        specialization: res.data.specialization,
+                        full_name: res.data.doctor_name
+                    }));
+                }
+            } catch (error) {
+                console.error('Error fetching profile stats:', error);
+            }
+        };
+        fetchProfileStats();
+    }, []);
 
     const menuItems = [
         { icon: <Settings size={20} />, label: 'Settings', sub: 'Account, Security, Preferences' },
@@ -22,7 +48,8 @@ const Profile = () => {
     ];
 
     const handleLogout = () => {
-        // Clear session and redirect
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
         navigate('/login');
     };
 
@@ -33,12 +60,12 @@ const Profile = () => {
                     <div className="profile-header-main">
                         <div className="profile-avatar-wrapper">
                             <div className="profile-avatar">
-                                <User size={48} color="#2563EB" />
+                                <UserIcon size={48} color="#2563EB" />
                             </div>
                             <div className="online-indicator"></div>
                         </div>
-                        <h2 className="doctor-name">Dr. Alex Morgan</h2>
-                        <p className="doctor-sub">Internal Medicine • City Medical Center</p>
+                        <h2 className="doctor-name">Dr. {user.full_name || user.username || user.email || 'Doctor'}</h2>
+                        <p className="doctor-sub">{user.specialization || 'General Practice'} • {user.hospital_name || 'City Medical Center'}</p>
                         <div className="badge-row">
                             <span className="badge-blue">Pro Plan</span>
                             <span className="badge-green">Verified</span>

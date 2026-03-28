@@ -1,55 +1,72 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Award, Star, Zap, Shield, TrendingUp, BarChart2, Lock } from 'lucide-react';
 import Layout from '../components/Layout';
 import '../styles/Achievements.css';
+import api from '../services/api';
 
 const Achievements = () => {
     const navigate = useNavigate();
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || '{}'));
+    const [userAchievements, setUserAchievements] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     const levelData = {
-        level: 5,
-        title: "Expert Provider",
-        currentXP: 450,
-        nextLevelXP: 500,
-        progress: 90
+        level: user.level || 1,
+        title: user.level >= 10 ? "Master Provider" : user.level >= 5 ? "Expert Provider" : "Resident Provider",
+        currentXP: user.xp_points || 0,
+        nextLevelXP: ((user.level || 1) * 100),
+        progress: user.xp_in_level || 0
     };
 
-    // Reflecting AchievementManager.java structure
-    const achievements = [
-        {
-            id: "first_analysis",
-            title: "First Analysis",
-            description: "Completed your first AI-driven patient risk assessment.",
-            dateEarned: "JAN 10, 2025",
-            isUnlocked: true,
-            icon: <Zap size={28} />
-        },
-        {
-            id: "high_accuracy",
-            title: "High Accuracy",
-            description: "Maintained over 95% prediction accuracy for 10 consecutive cases.",
-            dateEarned: "FEB 05, 2025",
-            isUnlocked: true,
-            icon: <TrendingUp size={28} />
-        },
-        {
-            id: "power_user",
-            title: "Power User",
-            description: "Used the platform daily for 30 consecutive days.",
-            dateEarned: "MAR 01, 2025",
-            isUnlocked: true,
-            icon: <Star size={28} />
-        },
-        {
-            id: "risk_guardian",
-            title: "Risk Guardian",
-            description: "Successfully identified 50+ high-risk cases that led to early intervention.",
-            dateEarned: "-- --",
-            isUnlocked: false,
-            icon: <Shield size={28} />
-        }
-    ];
+    const iconMap = {
+        'ic_first_analysis': <Zap size={28} />,
+        'ic_high_accuracy': <TrendingUp size={28} />,
+        'ic_power_user': <Star size={28} />,
+        'ic_risk_guardian': <Shield size={28} />,
+        'ic_star_badge': <Award size={28} />
+    };
+
+    const colorMap = {
+        'ic_first_analysis': '#3B82F6', // Blue
+        'ic_high_accuracy': '#10B981', // Green
+        'ic_power_user': '#8B5CF6',    // Purple
+        'ic_risk_guardian': '#F59E0B', // Amber
+        'ic_star_badge': '#EC4899'     // Pink
+    };
+
+    const bgMap = {
+        'ic_first_analysis': '#E0EFFE', 
+        'ic_high_accuracy': '#E1F9EB', 
+        'ic_power_user': '#F5F3FF',    
+        'ic_risk_guardian': '#FFFBEB', 
+        'ic_star_badge': '#FDF2F8'     
+    };
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                setLoading(true);
+                // Refresh user data for latest XP
+                const statsRes = await api.get('/dashboard-stats/');
+                // The dashboard-stats might already contain some user info or just stats
+                const profileRes = await api.get('/settings/');
+                const updatedUser = profileRes.data;
+                setUser(updatedUser);
+                localStorage.setItem('user', JSON.stringify(updatedUser));
+
+                // Fetch Achievements - use 'my-achievements/' as per backend urls.py
+                const achievementsRes = await api.get('/my-achievements/');
+                setUserAchievements(achievementsRes.data);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error fetching achievements:', error);
+                setLoading(false);
+            }
+        };
+
+        fetchData();
+    }, []);
 
     return (
         <Layout>
@@ -78,7 +95,7 @@ const Achievements = () => {
                             <div className="progress-bar-bg">
                                 <div
                                     className="progress-bar-fill"
-                                    style={{ width: `${levelData.progress}%` }}
+                                    style={{ width: `${Math.min(100, (levelData.currentXP / levelData.nextLevelXP) * 100)}%` }}
                                 ></div>
                             </div>
                         </div>
@@ -91,18 +108,38 @@ const Achievements = () => {
 
                     {/* Badge List */}
                     <div className="badge-list">
-                        {achievements.map((achievement) => (
-                            <div key={achievement.id} className={`badge-item ${!achievement.isUnlocked ? 'locked' : ''}`}>
-                                <div className="badge-icon-container">
-                                    {achievement.isUnlocked ? achievement.icon : <Lock size={28} color="#94A3B8" />}
+                        {loading ? (
+                            <p style={{ textAlign: 'center', color: '#64748B' }}>Loading badges...</p>
+                        ) : userAchievements.length > 0 ? (
+                            userAchievements.map((item) => (
+                                <div key={item.id} className={`badge-item ${!item.is_unlocked ? 'locked' : ''}`}>
+                                    <div 
+                                        className="badge-icon-container"
+                                        style={{ 
+                                            backgroundColor: item.is_unlocked ? (bgMap[item.achievement_details.icon_slug] || '#FEF9C3') : '#F1F5F9',
+                                            color: item.is_unlocked ? (colorMap[item.achievement_details.icon_slug] || '#CA8A04') : '#94A3B8'
+                                        }}
+                                    >
+                                        {item.is_unlocked ? 
+                                            (iconMap[item.achievement_details.icon_slug] || <Award size={28} />) : 
+                                            <Lock size={28} />
+                                        }
+                                    </div>
+                                    <div className="badge-content">
+                                        <span className="badge-title">{item.achievement_details.title}</span>
+                                        <span className="badge-desc">{item.achievement_details.description}</span>
+                                        <span className="badge-date">{item.is_unlocked ? 
+                                            new Date(item.date_earned).toLocaleDateString() : 
+                                            "LOCKED"}
+                                        </span>
+                                    </div>
                                 </div>
-                                <div className="badge-content">
-                                    <span className="badge-title">{achievement.title}</span>
-                                    <span className="badge-desc">{achievement.description}</span>
-                                    <span className="badge-date">{achievement.isUnlocked ? achievement.dateEarned : "LOCKED"}</span>
-                                </div>
+                            ))
+                        ) : (
+                            <div className="no-results-box" style={{ textAlign: 'center', padding: '40px' }}>
+                                <p style={{ color: '#94A3B8' }}>No achievements found.</p>
                             </div>
-                        ))}
+                        )}
                     </div>
 
                     <button

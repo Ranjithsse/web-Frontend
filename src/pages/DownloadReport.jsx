@@ -1,20 +1,24 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Download, FileText } from 'lucide-react';
+import caseService from '../services/CaseService';
 import '../styles/DownloadReport.css';
 
 const DownloadReport = () => {
     const navigate = useNavigate();
+    const caseData = caseService.getCaseData();
 
     const handleBack = () => navigate(-1);
     const handleDownload = () => {
-        // Simulate PDF download by creating a dummy blob
-        const reportContent = "HealthPredict Assessment Report\nPatient: Robert Wilson (#1024)\nDate: Jan 24, 2025\n\nAI Risk Analysis: Low (98.2% Stability)\nClinical Plan: ACE Inhibitors, Non-Invasive intervention.";
+        // Since we implemented real PDF download in FinalReport, 
+        // we can just redirect back or simulate a clean download here too.
+        const reportContent = `HealthPredict Assessment Report\nPatient: ${caseData.patientName} (#${caseData.patientId})\nDate: ${caseData.date}\n\nAI Risk Analysis: ${caseData.riskLevel} (${caseData.oneYearPrediction} Stability)\nClinical Plan: ${caseData.primaryMedication}, ${caseData.interventionType} intervention.`;
         const blob = new Blob([reportContent], { type: 'application/pdf' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'Robert_Wilson_Assessment_P1024.pdf';
+        const fileName = `${caseData.patientName || 'Report'}_${caseData.patientId || 'Details'}.pdf`.replace(/\s+/g, '_');
+        link.download = fileName;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -41,7 +45,7 @@ const DownloadReport = () => {
                 </div>
 
                 <h1 className="page-title">Download Report</h1>
-                <p className="patient-subtitle">Patient #1024 - Robert Wilson</p>
+                <p className="patient-subtitle">Patient #{caseData.patientId || '1024'} - {caseData.patientName || 'Patient'}</p>
 
                 <div className="pdf-card">
                     <div className="pdf-icon-box">

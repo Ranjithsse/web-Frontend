@@ -2,12 +2,22 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ShieldCheck } from 'lucide-react';
 import '../styles/RiskScore.css';
+import caseService from '../services/CaseService';
 
 const RiskScore = () => {
     const navigate = useNavigate();
+    const caseData = caseService.getCaseData();
+
+    // Map risk levels
+    const getRiskColor = (level) => {
+        const l = level?.toLowerCase();
+        if (l === 'low') return 'low';
+        if (l === 'high') return 'critical';
+        return 'moderate';
+    };
 
     const risks = [
-        { name: 'Biological Risk', status: 'Moderate', score: 40, color: 'moderate', fill: 'fill-amber' },
+        { name: 'Biological Risk', status: caseData.riskLevel || 'Low', score: parseInt(caseData.riskScore || 12) + 15, color: getRiskColor(caseData.riskLevel), fill: caseData.riskLevel === 'Low' ? 'fill-green' : 'fill-amber' },
         { name: 'Lifestyle Risk', status: 'Low', score: 15, color: 'low', fill: 'fill-green' },
         { name: 'Genetic Risk', status: 'Low', score: 10, color: 'low', fill: 'fill-green' }
     ];
@@ -29,8 +39,8 @@ const RiskScore = () => {
                         <ShieldCheck color="#22C55E" size={48} />
                     </div>
 
-                    <h2 className="risk-status">Low Risk</h2>
-                    <p className="risk-score-label">Score: 12/100</p>
+                    <h2 className="risk-status">{caseData.riskLevel || 'Low'} Risk</h2>
+                    <p className="risk-score-label">Score: {caseData.riskScore || '12'}/100</p>
 
                     <div className="risk-details-card">
                         {risks.map((risk, index) => (

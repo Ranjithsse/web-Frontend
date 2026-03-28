@@ -3,10 +3,19 @@ import { useNavigate } from 'react-router-dom';
 import { Search, Plus, ChevronRight, ClipboardList } from 'lucide-react';
 import Layout from '../components/Layout';
 import '../styles/Home.css';
+import api from '../services/api';
+import CaseService from '../services/CaseService';
 
 const Home = () => {
     const [greeting, setGreeting] = useState('');
-    const [doctorName, setDoctorName] = useState('Alex Morgan');
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || '{}'));
+    const [stats, setStats] = useState([
+        { label: 'ACCURACY', value: '98%', color: '#3B82F6' },
+        { label: 'TOTAL PATIENTS', value: '0', color: '#10B981' },
+        { label: 'THIS MONTH', value: '0', color: '#F59E0B' }
+    ]);
+    const [recentPatients, setRecentPatients] = useState([]);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -14,24 +23,41 @@ const Home = () => {
         if (hour < 12) setGreeting('Good Morning');
         else if (hour < 17) setGreeting('Good Afternoon');
         else setGreeting('Good Evening');
+
+        const fetchData = async () => {
+            try {
+                setLoading(true);
+                // Fetch Stats
+                const statsRes = await api.get('/dashboard-stats/');
+                setStats([
+                    { label: 'ACCURACY', value: `${statsRes.data.accuracy || 98}%`, color: '#3B82F6' },
+                    { label: 'TOTAL PATIENTS', value: statsRes.data.total_patients || 0, color: '#10B981' },
+                    { label: 'THIS MONTH', value: statsRes.data.cases_this_month || 0, color: '#F59E0B' }
+                ]);
+
+                // Fetch Recent Cases
+                const cases = await CaseService.fetchCases();
+                setRecentPatients(cases.slice(0, 3).map(c => ({
+                    id: c.id,
+                    name: c.patientName || 'Anonymous',
+                    age: c.age || 'N/A',
+                    date: new Date(c.date).toLocaleDateString() || 'N/A',
+                    risk: c.riskLevel || 'Low'
+                })));
+                setLoading(false);
+            } catch (error) {
+                console.error('Error fetching home data:', error);
+                setLoading(false);
+            }
+        };
+
+        fetchData();
     }, []);
-
-    const stats = [
-        { label: 'SIMULATED ACCURACY', value: '98%', color: '#3B82F6' },
-        { label: 'TOTAL PATIENTS', value: '1,280', color: '#10B981' },
-        { label: 'THIS MONTH', value: '142', color: '#F59E0B' }
-    ];
-
-    const recentPatients = [
-        { id: 1, name: 'John Doe', age: 45, date: 'Mar 02, 2026', risk: 'High' },
-        { id: 2, name: 'Jane Smith', age: 32, date: 'Mar 01, 2026', risk: 'Low' },
-        { id: 3, name: 'Robert Wilson', age: 58, date: 'Feb 28, 2026', risk: 'Medium' }
-    ];
 
     return (
         <Layout>
             <div className="home-container">
-                <h2 className="greeting-text">{greeting}, Dr. {doctorName}</h2>
+                <h2 className="greeting-text">{greeting}, Dr. {user.full_name || user.username || user.email || 'Doctor'}</h2>
 
                 <div className="search-container" onClick={() => navigate('/search')}>
                     <div className="search-bar">
